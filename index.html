@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic Vocabulary Flash Card</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1>Arabic Vocabulary Flash Card</h1>
+      <p class="subtitle">Build your Arabic vocabulary with daily practice.</p>
+    </header>
+
+    <nav class="tab-nav" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="feeder" type="button" aria-current="page">
+        <span class="tab-icon" aria-hidden="true">&#x2795;</span>
+        <span class="tab-title">Feeder</span>
+        <span class="tab-note">Add and manage your vocabulary</span>
+      </button>
+      <button class="tab-btn" data-tab="practice" type="button">
+        <span class="tab-icon" aria-hidden="true">&#x1F9E0;</span>
+        <span class="tab-title">Practice</span>
+        <span class="tab-note">Test your knowledge with Flash Cards</span>
+      </button>
+      <button class="tab-btn" data-tab="progress" type="button">
+        <span class="tab-icon" aria-hidden="true">&#x1F4CA;</span>
+        <span class="tab-title">Progress</span>
+        <span class="tab-note">Track your learning journey</span>
+      </button>
+    </nav>
+
+    <p id="last-visit" class="last-visit" aria-live="polite">Last visit: first time here.</p>
+
+    <section id="feeder-panel" class="tab-panel active" aria-labelledby="Feeder">
+      <h2>Feeder</h2>
+      <p id="status-message" class="message status-message" aria-live="polite"></p>
+
+      <div id="feeder-form-view" class="feeder-spa-view">
+        <div class="feeder-layout">
+          <form id="word-form" class="word-form feeder-form-pane" novalidate>
+            <div class="field-grid">
+              <label>
+                English
+                <input id="english-input" type="text" placeholder="e.g., Book" required />
+                <span id="english-error" class="inline-error" aria-live="polite"></span>
+              </label>
+              <label>
+                Arabic
+                <input id="arabic-input" type="text" placeholder="e.g., كِتَابٌ" required dir="rtl" />
+                <span id="arabic-error" class="inline-error" aria-live="polite"></span>
+              </label>
+              <label>
+                State
+                <select id="state-input" required>
+                  <option value="learning">Learning</option>
+                  <option value="partial">Partial</option>
+                  <option value="learned">Learned</option>
+                </select>
+              </label>
+              <label>
+                Category
+                <select id="category-input" required></select>
+              </label>
+              <label class="field-full">
+                Note (Optional)
+                <input id="note-input" type="text" placeholder="e.g., Usually small size tea/coffee" />
+              </label>
+            </div>
+            <div class="add-word-wrap">
+              <button id="add-word-btn" type="submit">Add Word</button>
+            </div>
+          </form>
+
+          <aside class="feeder-action-panel" aria-label="Feeder actions">
+            <label class="file-btn btn-with-icon">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v11"></path>
+                  <path d="M8 10l4 4 4-4"></path>
+                  <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+              </span>
+              <span>Import Words</span>
+              <input id="import-input" type="file" accept=".txt,text/plain" />
+            </label>
+            <button id="export-btn" class="btn-with-icon" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 16V3"></path>
+                  <path d="M7.5 7.5 12 3l4.5 4.5"></path>
+                  <path d="M4 13.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"></path>
+                </svg>
+              </span>
+              <span>Export Words</span>
+            </button>
+            <button id="open-database-view-btn" class="ghost-btn feeder-nav-btn btn-with-icon" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 6h12"></path>
+                  <path d="M8 12h12"></path>
+                  <path d="M8 18h12"></path>
+                  <circle cx="4" cy="6" r="1"></circle>
+                  <circle cx="4" cy="12" r="1"></circle>
+                  <circle cx="4" cy="18" r="1"></circle>
+                </svg>
+              </span>
+              <span>Vocabulary List</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+
+      <div id="feeder-database-view" class="feeder-spa-view" hidden>
+        <button id="back-to-form-view-btn" class="ghost-btn back-btn" type="button">&larr; Back</button>
+        <div class="table-tools">
+          <label>
+            Search Words
+            <input id="word-search-input" type="text" placeholder="Search English, Arabic, state, category" />
+          </label>
+        </div>
+
+        <section class="table-wrap" aria-label="Word list">
+          <table id="word-table">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <button class="sort-btn" data-sort-key="english" type="button">English <span class="sort-indicator"></span></button>
+                </th>
+                <th scope="col">
+                  <button class="sort-btn" data-sort-key="arabic" type="button">Arabic <span class="sort-indicator"></span></button>
+                </th>
+                <th scope="col">
+                  <button class="sort-btn" data-sort-key="state" type="button">State <span class="sort-indicator"></span></button>
+                </th>
+                <th scope="col">
+                  <button class="sort-btn" data-sort-key="category" type="button">Category <span class="sort-indicator"></span></button>
+                </th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="word-table-body"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <section id="feeder-categories-view" class="feeder-subview" hidden aria-label="Category management view">
+        <button id="back-to-feeder-btn" class="ghost-btn back-btn" type="button">&larr; Back</button>
+        <section class="category-manager" aria-label="Category management">
+          <h3>Category Management</h3>
+          <div class="category-row">
+            <label class="grow">
+              New Category Name
+              <input id="new-category-input" type="text" placeholder="e.g., Travel" />
+            </label>
+            <button id="add-category-btn" type="button">Add Category</button>
+          </div>
+          <ul id="category-list" class="category-list" aria-live="polite"></ul>
+        </section>
+      </section>
+    </section>
+
+    <section id="practice-panel" class="tab-panel" aria-labelledby="Practice" hidden>
+      <h2>Practice</h2>
+      <div id="practice-config-view">
+        <div class="practice-tools">
+          <label>
+            Filter by Category
+            <select id="practice-category-filter"></select>
+          </label>
+          <label>
+            Filter by State
+            <select id="practice-state-filter"></select>
+          </label>
+          <label>
+            Word Set Count
+            <div class="count-stepper">
+              <button id="practice-count-minus" type="button" aria-label="Decrease count">-</button>
+              <input id="practice-word-count" type="number" min="1" step="5" value="5" />
+              <button id="practice-count-plus" type="button" aria-label="Increase count">+</button>
+            </div>
+          </label>
+          <button id="practice-start-btn" type="button">Start</button>
+        </div>
+      </div>
+      <div id="practice-session-view" hidden>
+        <div class="session-header">
+          <button id="practice-back-btn" class="ghost-btn back-btn" type="button">&larr; Back</button>
+        </div>
+        <article class="flashcard-wrap" aria-live="polite">
+          <div class="flashcard-wrapper">
+            <button id="practice-reset-btn" class="flashcard-reset-btn" type="button" aria-label="Undo last state change">&#x21B6;</button>
+            <div id="flashcard" class="flashcard">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <p id="flashcard-category" class="flashcard-category">Category</p>
+                  <p id="flashcard-side-label" class="side-label">English</p>
+                  <p id="flashcard-text" class="flashcard-text">No words available</p>
+                  <p id="flashcard-note" class="flashcard-note"></p>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <p id="flashcard-back-text" class="flashcard-text" dir="rtl">No words available</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="practice-session-counter" class="meta">Word 0/0</p>
+          <div class="state-actions">
+            <button class="state-btn" data-state="learning" type="button">Mark Learning</button>
+            <button class="state-btn" data-state="partial" type="button">Mark Partial</button>
+            <button class="state-btn" data-state="learned" type="button">Mark Learned</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="progress-panel" class="tab-panel" aria-labelledby="Progress" hidden>
+      <h2>Progress</h2>
+      <div id="summary-cards" class="summary-cards"></div>
+      <div id="consistency-metric" class="consistency-metric"></div>
+      <div class="progress-actions">
+        <button id="practice-again-btn" type="button">Practice Again</button>
+        <button id="reset-progress-btn" class="progress-reset-btn" type="button">Reset Progress</button>
+      </div>
+      <section class="progress-section">
+        <div class="section-head">
+          <h3>Category Breakdown</h3>
+          <button id="category-sort-toggle" class="ghost-btn" type="button">Sort: Mastery %</button>
+        </div>
+        <div id="category-progress" class="bars"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <div id="modal-content"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

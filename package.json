@@ -1,0 +1,22 @@
+{
+  "name": "arabic-vocabulary-flashcard",
+  "version": "1.0.0",
+  "description": "Arabic Vocabulary Flashcard WebApp with Node.js backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "arabic",
+    "flashcard",
+    "vocabulary",
+    "learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1",
+    "sql.js": "^1.14.1"
+  }
+}
